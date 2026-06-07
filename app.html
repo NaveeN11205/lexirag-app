@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexiRAG Workspace — Legal AI Assistant</title>
+  <meta name="description" content="LexiRAG workspace. Multi-document retrieval-augmented chatbot side-by-side with PDF page viewer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #0D0D1A;">
+
+  <div class="app-container">
+    
+    <!-- LEFT PANEL: FOCUSED WORKSPACE CONTEXT -->
+    <aside class="left-panel" style="width: 25%;">
+      <!-- Back to Library control -->
+      <div style="margin-bottom: 20px;">
+        <a href="dashboard.html" class="btn btn-secondary" style="width: 100%; font-size: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: rgba(255,255,255,0.15); color: var(--text-primary);">
+          ← Back to Library Hub
+        </a>
+      </div>
+
+      <div class="panel-header" style="margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+        <span style="font-size: 15px; font-weight: 700; color: var(--text-primary);">💬 Conversations</span>
+      </div>
+      
+      <!-- New Chat Button -->
+      <button id="new-chat-btn" class="new-chat-btn" style="width: 100%; padding: 10px; margin-bottom: 16px; background-color: transparent; border: 1px solid var(--color-gold); color: var(--color-gold); border-radius: 8px; cursor: pointer; font-family: var(--font-family); font-weight: 600; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <span>+</span> New Chat Session
+      </button>
+
+      <!-- Recent Conversations list -->
+      <div class="chat-history-list" id="conversations-container" style="display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow-y: auto; margin-bottom: 24px;">
+        <!-- Loaded dynamically by app.js -->
+      </div>
+      
+      <!-- Library Context Selection checklist -->
+      <div class="doc-list-section" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+        <h3 class="doc-list-title" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+          <span>Active Context Files</span>
+          <a href="dashboard.html" style="text-transform: none; text-decoration: underline; font-size: 10px; font-weight: 500;">+ Manage</a>
+        </h3>
+        <div class="doc-list" id="documents-container" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+          <!-- Active checkboxes loaded dynamically by app.js -->
+        </div>
+      </div>
+      
+      <div class="panel-footer" style="margin-top: auto;">
+        <p>LexiRAG Workspace v2.0.0</p>
+      </div>
+    </aside>
+    
+    <!-- RIGHT PANEL: SPLIT PREVIEW & CHAT WORKSPACE -->
+    <main class="right-panel" style="width: 75%; height: 100%;">
+      
+      <div class="split-workspace" style="display: flex; flex-direction: row; height: calc(100vh - 120px); overflow: hidden; width: 100%;">
+        
+        <!-- Left Side: Native PDF page viewer -->
+        <div class="pdf-viewer-container" id="pdf-viewer-container" style="width: 45%; border-right: 1px solid var(--border-color); background-color: #1a1a24; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+          <div class="pdf-viewer-placeholder" id="pdf-placeholder" style="text-align: center; color: var(--text-secondary); padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 12px; color: var(--color-gold);">📄</div>
+            <p style="font-size: 13px;">Select a citation or click a file to preview PDF pages side-by-side</p>
+          </div>
+          <iframe id="pdf-frame" src="" style="display: none; width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+
+        <!-- Right Side: Clean Chat message list -->
+        <div class="chat-sub-panel" style="width: 55%; display: flex; flex-direction: column; height: 100%;">
+          <!-- Active Context Header -->
+          <header class="chat-header" style="height: 54px; border-bottom: 1px solid var(--border-color); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-card);">
+            <div class="chat-header-title">
+              <span>⚖</span> 
+              <span id="active-document-title">No Document Context</span>
+            </div>
+            <div class="chat-header-meta" id="active-document-meta">
+              Selected: 0 files
+            </div>
+          </header>
+          
+          <!-- Chat messages stream -->
+          <section class="chat-messages" id="chat-messages-container" style="flex-grow: 1; overflow-y: auto; padding: 20px; background: rgba(13, 13, 26, 0.15);">
+            <!-- Empty state -->
+            <div class="chat-empty-state" id="empty-state">
+              <div class="empty-icon">⚖</div>
+              <h2 class="empty-title">Document Intelligence Assistant</h2>
+              <p class="empty-subtitle">
+                Select one or more active context files in the sidebar and ask questions. The assistant will answer using hybrid document retrieval and output page citations.
+              </p>
+            </div>
+          </section>
+        </div>
+
+      </div>
+      
+      <!-- Chat Entry Panel -->
+      <footer class="chat-input-area" style="height: 120px; padding: 16px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+        
+        <!-- Suggested Questions / FAQ chips -->
+        <div class="suggested-questions" id="suggested-questions-panel" style="display: none; margin-bottom: 8px;">
+          <!-- Dynamically populated by app.js -->
+        </div>
+        
+        <!-- Send Form Container -->
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="chat-input-field" 
+            class="chat-input" 
+            placeholder="Select one or more context documents to start chatting..." 
+            disabled
+          >
+          <button id="send-button" class="send-btn" disabled>➤</button>
+        </div>
+        
+        <!-- Legal disclaimer footer note -->
+        <div class="app-disclaimer" style="margin-top: 6px;">
+          LexiRAG provides research assistance only. It does not constitute legal advice.
+        </div>
+      </footer>
+      
+    </main>
+    
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

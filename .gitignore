@@ -1,0 +1,25 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Environment configurations (Private API Keys)
+.env
+
+# Local SQLite databases (Chat Histories)
+*.db
+lexirag.db
+
+# Vector store index folders
+chroma_db/
+
+# Upload folders (PDF files stored locally)
+uploaded_files/
+temp_uploads/
+data/
+
+# OS generated files
+.DS_Store
+Thumbs.db

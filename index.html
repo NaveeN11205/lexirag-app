@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexiRAG — AI-Powered Legal Research Assistant</title>
+  <meta name="description" content="LexiRAG lets you upload legal PDF documents and get source-cited answers with page-level accuracy powered by Gemini AI and ChromaDB.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">⚖ Lexi<span>RAG</span></a>
+    <div class="navbar-menu">
+      <a href="#features" class="navbar-link">Features</a>
+      <a href="#how-it-works" class="navbar-link">How It Works</a>
+      <a href="#demo" class="navbar-link">Demo</a>
+      <a href="dashboard.html" class="btn btn-primary">Try LexiRAG</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glow"></div>
+      <div class="hero-content fade-up visible">
+        <span class="badge-pill">[ AI-Powered · RAG · Legal Research ]</span>
+        <h1 class="hero-headline">Ask Your Legal<br>Documents Anything</h1>
+        <p class="hero-subheadline">
+          Upload legal documents, corporate policies, research journals, or academic rulebooks. LexiRAG reads them, understands them, and answers your questions with exact page-level citations.
+        </p>
+        <div class="hero-ctas">
+          <a href="dashboard.html" class="btn btn-primary">Upload a Document →</a>
+          <a href="#how-it-works" class="btn btn-secondary">See How It Works ↓</a>
+        </div>
+        
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <span>✓</span> Source-Cited Answers
+          </div>
+          <div class="trust-badge">
+            <span>✓</span> Page-Level Accuracy
+          </div>
+          <div class="trust-badge">
+            <span>✓</span> Gemini AI Powered
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid Section -->
+    <section id="features" class="section-wrapper">
+      <div class="section-title-wrap fade-up">
+        <h2 class="section-title">Designed for Legal Precision</h2>
+        <p>A suite of intelligent features built to accelerate legal document comprehension.</p>
+      </div>
+      
+      <div class="bento-grid">
+        
+        <!-- Card 1: Large -->
+        <div class="card bento-card bento-card-large fade-up">
+          <div>
+            <div class="card-icon">📁</div>
+            <h3>Upload Any Legal PDF</h3>
+            <p>Drag and drop support for case files, statutes, agreements, or entire acts. LexiRAG automatically chunks and parses document contexts up to 50MB.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Tall -->
+        <div class="card bento-card bento-card-tall fade-up">
+          <div>
+            <div class="card-icon">📌</div>
+            <h3>Page-Level Citations</h3>
+            <p>Never guess where an answer came from. Every synthesized output provides exact page numbers and snippet citations referencing the original document.</p>
+            <p style="margin-top: 20px; color: var(--color-gold); font-size: 13px; font-weight: 600;">Includes exact source highlights.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Small -->
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">🗣</div>
+            <h3>Natural Language Queries</h3>
+            <p>Ask in plain English. No complex boolean queries or legal databases syntax required. LexiRAG handles the heavy legal translation.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Small -->
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">✨</div>
+            <h3>Gemini AI Answers</h3>
+            <p>Powered by Google Gemini models for human-level reading comprehension, accurate summarization, and safe reasoning.</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Small -->
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">⚡</div>
+            <h3>ChromaDB Vector Search</h3>
+            <p>Semantic retrieval system searching for conceptual meaning, context, and intent, rather than just simple keywords matching.</p>
+          </div>
+        </div>
+
+        <!-- Card 6: Small -->
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">🗂</div>
+            <h3>Multi-document Support</h3>
+            <p>Index and manage multiple files in your dashboard library. Instantly switch contexts between files with zero friction.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Supported Use Cases Grid -->
+    <section id="use-cases" class="section-wrapper" style="border-top: 1px solid var(--border-color);">
+      <div class="section-title-wrap fade-up">
+        <h2 class="section-title">Support for Any PDF Domain</h2>
+        <p>optimized for legal workflows, yet fully generalized for other document domains.</p>
+      </div>
+      
+      <div class="bento-grid">
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">⚖</div>
+            <h3>Legal Research</h3>
+            <p>Verify statutes, contracts, court judgments, and agreements. Query termination conditions, precedents, liabilities, or penalties with instant citations.</p>
+          </div>
+        </div>
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">🏢</div>
+            <h3>Corporate Policies</h3>
+            <p>Scan employee handbooks, travel procedures, and compliance standards. Instantly extract casual leaves allowances or notice period limits.</p>
+          </div>
+        </div>
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">🎓</div>
+            <h3>Academic Regulations</h3>
+            <p>Audit university handbooks, course catalogs, and graduation criteria. Lookup placement eligibility rules and credit calculations.</p>
+          </div>
+        </div>
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">🔬</div>
+            <h3>Research Papers</h3>
+            <p>Digest scientific articles and tech journals. Extract dataset parameters, proposed model methodologies, findings, and limitations.</p>
+          </div>
+        </div>
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">📋</div>
+            <h3>Insurance Policies</h3>
+            <p>Search health and life policies. Validate exclusions, copays, surgery coverages, and claim settlement processes.</p>
+          </div>
+        </div>
+        <div class="card bento-card fade-up">
+          <div>
+            <div class="card-icon">💻</div>
+            <h3>Technical Manuals</h3>
+            <p>Index API documentations, software setups, or installation manuals. Locate token authentication routes and parameter lists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section-wrapper" style="border-top: 1px solid var(--border-color);">
+      <div class="section-title-wrap fade-up">
+        <h2 class="section-title">How It Works</h2>
+        <p>Three simple steps to unlock insights from complex legal literature.</p>
+      </div>
+
+      <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step-card fade-up">
+          <div class="step-icon">
+            📄
+            <div class="step-num">1</div>
+          </div>
+          <h3>Upload</h3>
+          <p>Drag and drop your legal PDF into the secure manager panel.</p>
+        </div>
+
+        <div class="step-arrow">⟶</div>
+
+        <!-- Step 2 -->
+        <div class="step-card fade-up">
+          <div class="step-icon">
+            ⚙
+            <div class="step-num">2</div>
+          </div>
+          <h3>Index</h3>
+          <p>LexiRAG extracts text page-by-page and stores them in ChromaDB vectors.</p>
+        </div>
+
+        <div class="step-arrow">⟶</div>
+
+        <!-- Step 3 -->
+        <div class="step-card fade-up">
+          <div class="step-icon">
+            ⚖
+            <div class="step-num">3</div>
+          </div>
+          <h3>Ask</h3>
+          <p>Type queries in natural language and receive source-cited answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="section-wrapper" style="border-top: 1px solid var(--border-color);">
+      <div class="section-title-wrap fade-up">
+        <h2 class="section-title">See LexiRAG in Action</h2>
+        <p>Review the research interface layout showing an indexed NDAs document analysis.</p>
+      </div>
+
+      <div class="demo-preview-card fade-up">
+        <div class="demo-header">
+          <div class="demo-dot red"></div>
+          <div class="demo-dot yellow"></div>
+          <div class="demo-dot green"></div>
+          <div class="demo-title">LexiRAG Platform Console</div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-sidebar">
+            <div class="demo-doc-item">
+              <span>📄</span>
+              <div>
+                <strong>Employment_NDA.pdf</strong>
+                <div style="font-size: 10px; color: var(--text-secondary);">12 Pages • Indexed</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-chat">
+            <div class="demo-bubble demo-bubble-user">
+              What are the primary confidentiality obligations of the employee under Section 4?
+            </div>
+            <div class="demo-bubble demo-bubble-bot">
+              Under Section 4, the employee is obligated to hold all Proprietary Information in strict confidence and shall not disclose, publish, or disseminate it to any third party without written consent. The employee must also take all reasonable precautions to prevent unauthorized disclosure.
+            </div>
+            <div class="demo-citation">
+              📄 Source: Employment_NDA.pdf — Page 4, Section 4.1 (Non-Disclosure Obligations)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-footer-cta fade-up">
+        <a href="dashboard.html" class="btn btn-primary">Try It With Your Document →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <div class="footer-logo">⚖ Lexi<span>RAG</span></div>
+        <p>Expert legal research assistance, powered by retrieval-augmented artificial intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="dashboard.html">Launch Application</a></li>
+            <li><a href="#features">Features Checklist</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 LexiRAG. Built by Naveen Raj V.</p>
+      <div class="footer-disclaimer">
+        <strong>Disclaimer:</strong> LexiRAG provides research assistance only. It does not constitute legal advice or represent an official legal service. Always consult a qualified lawyer for legal consultation.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const fadeUpElements = document.querySelectorAll(".fade-up");
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target); // Trigger animation once
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+      
+      // Delay stagger logic for grid elements
+      let staggerDelay = 0;
+      fadeUpElements.forEach((el, index) => {
+        // If element is a bento card or step card, stagger its transition
+        if (el.classList.contains("bento-card") || el.classList.contains("step-card")) {
+          // Reset stagger delay if it's the start of a row or list group
+          el.style.transitionDelay = `${staggerDelay}s`;
+          staggerDelay += 0.1;
+          if (staggerDelay >= 0.4) {
+            staggerDelay = 0;
+          }
+        }
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
